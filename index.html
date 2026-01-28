@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio Lingüístico Pro</title>
+
+    <link rel="icon"
+        href="data:;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <!-- RESTAURADO TEMPORALMENTE: CDN para visualización inmediata -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Estilos personalizados inyectados para restaurar apariencia original -->
+    <style>
+        :root {
+            --background-color: #ffffff;
+            --border-color: #e0e0e0;
+            --text-color: #555555;
+            --header-color: #333333;
+            --highlight-color: #f0f8ff;
+            --highlight-border: #6fa8dc;
+        }
+
+        /* --- Estilos unificados de Navegación --- */
+        nav.main-nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .nav-btn.active {
+            background-color: #0f172a;
+            color: white;
+        }
+
+        .nav-btn.inactive {
+            background-color: #f1f5f9;
+            color: #475569;
+        }
+
+        /* --- Estilos Específicos Etapa 1 --- */
+        #etapa1-wrapper {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 300;
+            padding: 40px 20px;
+        }
+
+        #etapa1-wrapper h1 {
+            font-weight: 400;
+            text-align: center;
+            color: var(--header-color);
+            margin-bottom: 40px;
+            font-size: 2.5em;
+        }
+
+        .page-container {
+            display: flex;
+            gap: 20px;
+            max-width: 1400px;
+            margin: auto;
+            align-items: flex-start;
+        }
+
+        .scroll-wrapper {
+            flex: 1;
+            overflow-x: auto;
+            display: flex;
+            height: 80vh;
+            scroll-snap-type: x mandatory;
+            padding: 20px 0;
+        }
+
+        .scroll-wrapper::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .scroll-wrapper::-webkit-scrollbar-thumb {
+            background-color: #ccc;
+            border-radius: 4px;
+        }
+
+        .item-card {
+            flex-shrink: 0;
+            width: 80vw;
+            max-width: 500px;
+            scroll-snap-align: center;
+            background-color: var(--background-color);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            transition: all 0.2s ease;
+            height: fit-content;
+            margin-right: 20px;
+        }
+
+        .item-card.highlighted {
+            border-color: var(--highlight-border);
+            background-color: var(--highlight-color);
+        }
+
+        .item-card h4 {
+            margin-top: 0;
+            font-size: 1.1em;
+            font-weight: 400;
+        }
+
+        .item-card code {
+            background: #f8f8f8;
+            padding: 2px 5px;
+            border-radius: 2px;
+            font-family: monospace;
+        }
+
+        pre {
+            margin-top: 15px;
+            white-space: pre;
+            font-size: 13px;
+            background-color: #f8f8f8;
+            color: #555;
+            padding: 15px;
+            border-left: 1px solid #aaa;
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .static-page-container {
+            position: sticky;
+            top: 20px;
+            flex-shrink: 0;
+            width: 400px;
+            background-color: var(--background-color);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            height: calc(100vh - 120px);
+            overflow-y: auto;
+        }
+
+        .static-highlight {
+            background-color: var(--highlight-color);
+            border: 1px solid var(--highlight-border);
+            padding: 2px 4px;
+        }
+
+        /* --- Estilos Específicos Etapa 2 --- */
+        #etapa2-wrapper {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            min-height: 100vh;
+            padding: 40px 10px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #1e293b, #475569);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .token.keyword {
+            color: #81a1c1;
+        }
+
+        .token.string {
+            color: #a3be8c;
+        }
+
+        .token.punctuation {
+            color: #5e81ac;
+        }
+
+        .token.property {
+            color: #88c0d0;
+        }
+
+        .token.selector {
+            color: #ebcb8b;
+        }
+
+        @media (max-width: 768px) {
+            .page-container {
+                flex-direction: column;
+            }
+
+            .static-page-container {
+                width: 100%;
+                position: relative;
+                height: auto;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="main-nav">
+        <span class="font-bold text-slate-800 tracking-tighter text-xl">LABORATORIO<span
+                class="text-blue-500">.LINGÜÍSTICO</span></span>
+        <div class="flex gap-2">
+            <button onclick="switchTab('etapa1')" id="btn-e1" class="nav-btn active">Etapa 1: Estructura</button>
+            <button onclick="switchTab('etapa2')" id="btn-e2" class="nav-btn inactive">Etapa 2: Gramática</button>
+        </div>
+    </nav>
+
+    <main id="etapa1-content">
+        <div id="etapa1-wrapper">
+            <h1>Estructura y Semántica del Lenguaje</h1>
+            <div class="page-container">
+                <div class="scroll-wrapper" id="e1-scroll">
+                    <div class="item-card" data-sync-id="letra">
+                        <h4>1. La Letra (Grafema)</h4>
+                        <p>Es la unidad mínima distintiva de la escritura. Representa un sonido pero por sí sola carece
+                            de significado.</p>
+                        <pre><code><span class="token keyword">caracter</span> = <span class="token string">"A"</span><span class="token punctuation">;</span></code></pre>
+                    </div>
+
+                    <div class="item-card" data-sync-id="silaba">
+                        <h4>2. La Sílaba</h4>
+                        <p>Unidad fonológica compuesta por uno o varios sonidos articulados en una sola emisión de voz.
+                        </p>
+                        <pre><code><span class="token selector">palabra.</span><span class="token keyword">dividir</span><span class="token punctuation">(</span><span class="token string">"si-la-ba"</span><span class="token punctuation">);</span></code></pre>
+                    </div>
+
+                    <div class="item-card" data-sync-id="palabra">
+                        <h4>3. La Palabra (Morfema)</h4>
+                        <p>Unidad con significado léxico o gramatical que puede funcionar de manera independiente.</p>
+                        <pre><code><span class="token keyword">let</span> <span class="token property">concepto</span> = <span class="token string">"Pensamiento"</span><span class="token punctuation">;</span></code></pre>
+                    </div>
+
+                    <div class="item-card" data-sync-id="oracion">
+                        <h4>4. La Oración</h4>
+                        <p>Unidad menor del habla con sentido completo y autonomía sintáctica, articulada en sujeto y
+                            predicado.</p>
+                        <pre><code><span class="token selector">sujeto.</span><span class="token keyword">ejecutar</span><span class="token punctuation">(</span><span class="token property">predicado</span><span class="token punctuation">);</span></code></pre>
+                    </div>
+
+                    <div class="item-card" data-sync-id="parrafo">
+                        <h4>5. El Párrafo</h4>
+                        <p>Conjunto de oraciones que desarrollan una idea principal. Es la unidad visual y de sentido
+                            intermedio.</p>
+                        <pre><code><span class="token selector">ideas.</span><span class="token property">agrupar</span><span class="token punctuation">(</span><span class="token string">"tema_central"</span><span class="token punctuation">);</span></code></pre>
+                    </div>
+
+                    <div class="item-card" data-sync-id="texto">
+                        <h4>6. El Texto</h4>
+                        <p>Unidad máxima de comunicación. Posee coherencia y cohesión para transmitir un mensaje
+                            integral.</p>
+                        <pre><code><span class="token selector">texto.</span><span class="token keyword">compilar</span><span class="token punctuation">(</span><span class="token property">contexto_global</span><span class="token punctuation">);</span></code></pre>
+                    </div>
+                </div>
+
+                <div class="static-page-container">
+                    <h2 class="text-xl font-bold mb-4">Jerarquía Lingüística</h2>
+                    <p class="mb-4">
+                        Todo proceso comunicativo nace de lo más simple. La
+                        <strong data-static-id="letra">letra</strong> es el bloque de construcción fundamental, que al
+                        agruparse forma sonidos articulados.
+                    </p>
+                    <p class="mb-4">
+                        Cuando estos sonidos se organizan rítmicamente, crean la <span
+                            data-static-id="silaba">sílaba</span>, la base de la pronunciación. Al dotar a estas
+                        estructuras de significado, surge la <span data-static-id="palabra">palabra</span>, nuestra
+                        unidad básica de pensamiento.
+                    </p>
+                    <p class="mb-4">
+                        La verdadera magia del lenguaje ocurre en la <strong data-static-id="oracion">oración</strong>,
+                        donde el pensamiento cobra sentido completo. Estas ideas no suelen estar aisladas, sino que se
+                        desarrollan en el <span data-static-id="parrafo">párrafo</span> para profundizar en un concepto.
+                    </p>
+                    <p>
+                        Finalmente, la integración de todos estos elementos da lugar al <span
+                            data-static-id="texto">texto</span>, una estructura compleja que permite al ser humano
+                        compartir su realidad y su cultura.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="etapa2-content" class="hidden">
+        <div id="etapa2-wrapper">
+            <div class="max-w-6xl mx-auto">
+                <header class="mb-10 text-center">
+                    <h1 class="text-4xl font-extrabold mb-3 gradient-text uppercase tracking-tight">Laboratorio
+                        Lingüístico Pro</h1>
+                    <p class="text-slate-500 text-lg italic">Arquitectura funcional de las clases de palabras</p>
+                </header>
+
+                <section class="mb-12">
+                    <h2 class="text-2xl font-bold mb-6 text-slate-800 flex items-center">
+                        <span class="mr-2">📚</span> Conceptos de Clase
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="card p-4 border-l-4 border-blue-500">
+                            <h4 class="font-bold text-blue-700 mb-1 italic">Sustantivo</h4>
+                            <p class="text-xs text-slate-600">Palabra que nombra seres, objetos o ideas. Es el núcleo
+                                del sujeto.</p>
+                        </div>
+                        <div class="card p-4 border-l-4 border-red-500">
+                            <h4 class="font-bold text-red-700 mb-1 italic">Verbo</h4>
+                            <p class="text-xs text-slate-600">Núcleo de la oración. Expresa acción, proceso o estado del
+                                sujeto.</p>
+                        </div>
+                        <div class="card p-4 border-l-4 border-green-500">
+                            <h4 class="font-bold text-green-700 mb-1 italic">Adjetivo</h4>
+                            <p class="text-xs text-slate-600">Palabra que califica o determina al sustantivo concordando
+                                en género y número.</p>
+                        </div>
+                        <div class="card p-4 border-l-4 border-purple-500">
+                            <h4 class="font-bold text-purple-700 mb-1 italic">Adverbio</h4>
+                            <p class="text-xs text-slate-600">Complemento que indica modo, tiempo o lugar. Es
+                                invariable.</p>
+                        </div>
+                        <div class="card p-4 border-l-4 border-amber-500">
+                            <h4 class="font-bold text-amber-700 mb-1 italic">Artículo</h4>
+                            <p class="text-xs text-slate-600">Determinante que anuncia la presencia de un sustantivo y
+                                su género/número.</p>
+                        </div>
+                        <div class="card p-4 border-l-4 border-indigo-500">
+                            <h4 class="font-bold text-indigo-700 mb-1 italic">Preposición</h4>
+                            <p class="text-xs text-slate-600">Nexo que relaciona palabras haciendo que una dependa de la
+                                otra.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="mb-12">
+                    <h2 class="text-2xl font-bold mb-6 text-slate-800 flex items-center">
+                        <span class="mr-2">📊</span> Estructura y Flexión
+                    </h2>
+                    <div class="overflow-x-auto rounded-xl shadow-lg">
+                        <table class="w-full text-left border-collapse bg-white">
+                            <thead class="bg-slate-900 text-slate-200 text-xs uppercase tracking-widest">
+                                <tr>
+                                    <th class="p-4 font-semibold">Agrupación</th>
+                                    <th class="p-4 font-semibold">Categoría</th>
+                                    <th class="p-4 font-semibold">Función Cognitiva</th>
+                                    <th class="p-4 font-semibold">Ejemplos</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-slate-700">
+                                <tr class="border-b border-slate-100">
+                                    <td class="p-4 font-bold text-blue-600 text-[10px] uppercase bg-slate-50"
+                                        rowspan="4">Variables</td>
+                                    <td class="p-4"><strong>Sustantivo</strong></td>
+                                    <td class="p-4 text-sm italic text-slate-500">Mapeo semántico de entidades.</td>
+                                    <td class="p-4"><span
+                                            class="bg-blue-50 text-blue-700 px-2 py-1 rounded text-xs">Camino,
+                                            neurona</span></td>
+                                </tr>
+                                <tr class="border-b border-slate-100">
+                                    <td class="p-4"><strong>Verbo</strong></td>
+                                    <td class="p-4 text-sm italic text-slate-500">Activación de redes
+                                        temporales/motoras.</td>
+                                    <td class="p-4"><span
+                                            class="bg-red-50 text-red-700 px-2 py-1 rounded text-xs">Camino,
+                                            aprendo</span></td>
+                                </tr>
+                                <tr class="border-b border-slate-100">
+                                    <td class="p-4"><strong>Adjetivo</strong></td>
+                                    <td class="p-4 text-sm italic text-slate-500">Discriminación de cualidades.</td>
+                                    <td class="p-4"><span
+                                            class="bg-green-50 text-green-700 px-2 py-1 rounded text-xs">Rápido,
+                                            plástico</span></td>
+                                </tr>
+                                <tr class="border-b border-slate-100">
+                                    <td class="p-4"><strong>Artículo</strong></td>
+                                    <td class="p-4 text-sm italic text-slate-500">Predicción y delimitación de nombres.
+                                    </td>
+                                    <td class="p-4"><span
+                                            class="bg-amber-50 text-amber-700 px-2 py-1 rounded text-xs">El, la, los,
+                                            un</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-bold text-indigo-600 text-[10px] uppercase bg-slate-50"
+                                        rowspan="2">Invariables</td>
+                                    <td class="p-4"><strong>Adverbio</strong></td>
+                                    <td class="p-4 text-sm italic text-slate-500">Contextualización de la acción.</td>
+                                    <td class="p-4"><span
+                                            class="bg-purple-50 text-purple-700 px-2 py-1 rounded text-xs">Rápidamente,
+                                            hoy</span></td>
+                                </tr>
+                                <tr class="border-b border-slate-100">
+                                    <td class="p-4"><strong>Preposición</strong></td>
+                                    <td class="p-4 text-sm italic text-slate-500">Conectividad y jerarquía relacional.
+                                    </td>
+                                    <td class="p-4"><span
+                                            class="bg-indigo-50 text-indigo-700 px-2 py-1 rounded text-xs">A, de, con,
+                                            por</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <h2 class="text-2xl font-bold mb-6 text-slate-800 flex items-center">
+                    <span class="mr-2">🧪</span> Laboratorio de Aplicación
+                </h2>
+                <section class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                    <div class="card p-6 border-b-4 border-blue-500">
+                        <h3 class="text-lg font-bold text-slate-800 mb-4 uppercase text-sm tracking-tighter">Ejercicio
+                            A: Cambio de Categoría</h3>
+                        <div class="space-y-4">
+                            <p class="text-xs text-slate-400 font-semibold italic">Uso de "CAMINO" en dos redes
+                                neuronales distintas:</p>
+                            <div>
+                                <label class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Como Sustantivo
+                                    (Objeto)</label>
+                                <input type="text" placeholder="Ej: El camino es pedregoso."
+                                    class="w-full p-3 rounded-lg border border-slate-200 focus:border-blue-500 outline-none text-sm transition-all">
+                            </div>
+                            <div>
+                                <label class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Como Verbo
+                                    (Acción)</label>
+                                <input type="text" placeholder="Ej: Yo camino hacia el éxito."
+                                    class="w-full p-3 rounded-lg border border-slate-200 focus:border-red-500 outline-none text-sm transition-all">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card p-6 border-b-4 border-purple-500">
+                        <h3 class="text-lg font-bold text-slate-800 mb-4 uppercase text-sm tracking-tighter">Ejercicio
+                            B: El Nexo y el Modo</h3>
+                        <div class="space-y-4">
+                            <p class="text-xs text-slate-400 font-semibold italic">Completa integrando Preposiciones y
+                                Adverbios:</p>
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sm font-mono text-slate-500">Aprendo</span>
+                                    <input type="text" placeholder="prep. (con/por)"
+                                        class="w-24 p-1 border-b border-slate-300 text-xs outline-none focus:border-indigo-500 text-center">
+                                    <span class="text-sm font-mono text-slate-500 text-right italic">esfuerzo</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sm font-mono text-slate-500">Avanzo</span>
+                                    <input type="text" placeholder="adverbio (-mente)"
+                                        class="w-32 p-1 border-b border-slate-300 text-xs outline-none focus:border-purple-500 text-center">
+                                    <span class="text-sm font-mono text-slate-500 text-right italic">hacia la
+                                        meta.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card p-8 bg-slate-50 border-2 border-slate-900 mb-12 relative overflow-hidden">
+                    <div class="relative z-10">
+                        <h3 class="text-2xl font-black text-slate-900 uppercase italic mb-2">Desafío de Sintaxis
+                            Completa</h3>
+                        <p class="text-slate-600 mb-6 max-w-2xl text-sm">
+                            Redacta un párrafo donde utilices: <strong>1 artículo, 1 sustantivo, 1 verbo, 1 preposición
+                                y 1 adverbio en "-mente".</strong>
+                        </p>
+
+                        <textarea id="neuroText" rows="5"
+                            class="w-full p-4 rounded-xl bg-white border border-slate-200 text-slate-800 focus:ring-2 focus:ring-slate-900 outline-none transition-all shadow-inner"
+                            placeholder="Escribe tu análisis aquí..."></textarea>
+
+                        <div id="checkResult"
+                            class="mt-4 p-4 rounded-lg hidden text-sm font-bold border-2 transition-all"></div>
+
+                        <button onclick="checkText()"
+                            class="mt-6 px-10 py-4 bg-slate-900 hover:bg-slate-800 text-white font-black rounded-lg transition-all uppercase tracking-[0.2em] text-xs shadow-xl active:scale-95">
+                            Analizar Estructura
+                        </button>
+                    </div>
+                </section>
+
+                <footer class="text-center text-slate-400 text-[10px] mb-10 uppercase tracking-[0.3em] font-bold">
+                    Laboratorio Lingüístico Pro • 2026
+                </footer>
+            </div>
+        </div>
+    </main>
+    <script src="./main.js"></script>
+</body>
+
+</html>
